@@ -162,7 +162,7 @@ const s=pick('ls'),k=pick('lk');
 $('ln').textContent='Shown in black with an orange knob.'+(s==='Black'&&k==='Orange'?'':` Yours will have a ${lc(s)} stand and a ${lc(k)} knob.`);
 const z=SIZES[pick('ksize')]||SIZES.Medium;$('kp').textContent=z[0];$('kfit').textContent=z[1];
 const c=pick('kc'),b=pick('kbar');$('kcn').textContent='Shown with black cradles and an orange bar.'+(c==='Black'&&b==='Orange'?'':` Yours will have ${lc(c)} cradles and a ${lc(b)} bar.`);
-const hs=pick('hs'),hd=pick('hsd');$('hn').textContent='Shown in black with an orange saddle.'+(hs==='Black'&&hd==='Orange'?'':` Yours will have a ${lc(hs)} stand and a ${lc(hd)} saddle.`);
+const hs=pick('hs'),hd=pick('hsd');$('hn').textContent='Shown in black with an orange saddle.'+(hs==='Black'&&hd==='Orange'?'':` Yours will have ${/^[aeiou]/i.test(hs)?'an':'a'} ${lc(hs)} stand and ${/^[aeiou]/i.test(hd)?'an':'a'} ${lc(hd)} saddle.`);
 const t=$('kpv');t.style.setProperty('--b',hex(pick('kb')));t.style.setProperty('--l',hex(pick('kl')));$('kpt').textContent=$('kname').value.trim()||'Your name';
 const p=$('lpv');p.style.setProperty('--b',hex(pick('lp')));p.style.setProperty('--l',hex(pick('ll')));p.textContent=$('ltext').value.trim()||'Your label';
 };
