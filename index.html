@@ -138,21 +138,21 @@ fieldset{border:0;margin:26px 0 22px;padding:0}legend{font-weight:600;padding:0;
 @media(max-width:760px){.req .grid{grid-template-columns:1fr}}
 </style>
 <section class="custom" id="custom"><div class="in"><div class="box"><div><h2>Custom prints</h2><p>Have an idea that isn't on the shelf, like another size, a name on it, or a part you need? Tell me about it with the form below. I'll email you back with the details and a price, then make you a private Etsy listing that only you can buy.</p><p>Prefer Etsy? Open my shop and tap <b>Request Custom Order</b>.</p></div><div class="acts" style="display:grid;gap:14px"><a class="btn" href="#request">Fill in the request form</a><a class="btn line" href="https://www.etsy.com/shop/Davlab3DShop">Request on Etsy</a></div></div>
-<div class="req" id="request"><form id="rform" action="https://formsubmit.co/sales@davlab3d.com" method="POST" enctype="multipart/form-data">
-<h3>Send a custom request</h3><p class="muted">The more you tell me, the better the quote. A photo or sketch helps a lot.</p>
-<input type="hidden" name="_subject" value="New custom print request from davlab3d.com">
-<input type="hidden" name="_template" value="table">
-<input type="hidden" name="_next" value="https://davlab3d.com/?sent=1#request">
+<div class="req" id="request"><form id="rform" action="https://api.web3forms.com/submit" method="POST">
+<h3>Send a custom request</h3><p class="muted">The more you tell me, the better the quote. If you have a photo or sketch, send it when I email you back.</p>
+<input type="hidden" name="access_key" value="WEB3FORMS_ACCESS_KEY">
+<input type="hidden" name="subject" value="New custom print request from davlab3d.com">
+<input type="hidden" name="from_name" value="davlab3d.com request form">
+<input type="hidden" name="redirect" value="https://davlab3d.com/?sent=1#request">
 <input type="hidden" name="Colors" id="rcolors" value="No preference">
-<div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+<div class="hp" aria-hidden="true"><label>Leave this empty<input type="checkbox" name="botcheck" tabindex="-1"></label></div>
 <div class="grid"><label class="field" for="rname">Your name<input id="rname" type="text" name="name" required autocomplete="name"></label>
 <label class="field" for="remail">Your email<input id="remail" type="email" name="email" required autocomplete="email"></label></div>
 <label class="field" for="ridea">What would you like me to print?<span class="hint">Size, what it's for, any names or words on it, and how many.</span><textarea id="ridea" name="Request" required></textarea></label>
 <fieldset><legend>Colors you like<span class="hint">Pick any that appeal, or none if you're not sure.</span></legend><div class="sw" id="rsw"></div></fieldset>
-<label class="field" for="rphoto">Photo or sketch (optional)<span class="hint">One picture, up to 10 MB.</span><input class="file" id="rphoto" type="file" name="attachment" accept="image/*"></label>
-<p class="err" id="rerr" role="alert" hidden></p>
+<div class="h-captcha" data-captcha="true" style="margin-top:28px"></div>
 <button class="btn send" type="submit">Send request</button>
-<p class="fine">Your request goes to me by email through FormSubmit, a form service. After you press Send, it may ask you to confirm you're not a robot.</p>
+<p class="fine">Your request goes to me by email through Web3Forms, a form service.</p>
 </form>
 <div class="thanks" id="rthanks" hidden tabindex="-1"><div><h3>Thanks, your request is on its way.</h3><p>I'll read it and email you back with the details and a price. Keep an eye on your inbox, and your spam folder just in case.</p></div></div></div>
 </div></section>
@@ -247,9 +247,9 @@ const C=[['Black','#1d1d1f'],['White','#f2f2ee'],['Orange','#ff7a1a'],['Green','
 $('rsw').innerHTML=C.map(([n,h],i)=>`<label title="${n}"><input type="checkbox" id="rc-${i}" value="${n}"><span style="--c:${h}"></span><b class="vh">${n}</b></label>`).join('');
 const sync=()=>{const v=[...$('rsw').querySelectorAll('input:checked')].map(i=>i.value);$('rcolors').value=v.length?v.join(', '):'No preference'};
 $('rsw').addEventListener('change',sync);
-$('rform').addEventListener('submit',e=>{const f=$('rphoto').files[0],er=$('rerr');er.hidden=true;sync();
-if(f&&f.size>10*1024*1024){e.preventDefault();er.textContent='That photo is over 10 MB. Please pick a smaller one.';er.hidden=false;$('rphoto').focus()}});
+$('rform').addEventListener('submit',sync);
 if(new URLSearchParams(location.search).get('sent')==='1'){$('rform').hidden=true;$('rthanks').hidden=false;history.replaceState(null,'',location.pathname+'#request');requestAnimationFrame(()=>{$('request').scrollIntoView();$('rthanks').focus({preventScroll:true})})}
 }
 </script>
+<script src="https://web3forms.com/client/script.js" async defer></script>
 </body></html>
