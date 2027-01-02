@@ -128,40 +128,14 @@ fieldset{border:0;margin:26px 0 22px;padding:0}legend{font-weight:600;padding:0;
 <style>
 .custom .box{display:grid;grid-template-columns:1.3fr auto;gap:clamp(28px,5vw,64px);align-items:center;padding:clamp(32px,5vw,56px);border-radius:28px;background:var(--tint)}.custom p{margin-top:18px;max-width:34em;font-size:clamp(18px,1.8vw,20px)}
 @media(max-width:760px){.custom .box{grid-template-columns:1fr}}
-.req{margin-top:clamp(28px,4vw,40px);padding:clamp(32px,5vw,56px);border-radius:28px;border:2px solid var(--line)}.req h3{margin-bottom:10px}.req .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
-.req .field input,.req .field textarea{width:100%}.req .field textarea{display:block;min-height:150px;margin-top:12px;padding:16px 22px;border:2px solid var(--muted);border-radius:22px;background:var(--ground);color:var(--ink);font:inherit;font-weight:400;font-size:18px;resize:vertical}.req .field textarea:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-color:var(--ink)}
-.req fieldset{border:0;margin:26px 0 0;padding:0}.req legend{font-weight:600;padding:0;margin-bottom:12px}.req .hint{display:block;font-weight:400;font-size:16px;color:var(--muted);margin-top:6px}
-.req .field input.file{min-height:0;padding:0;border:0;border-radius:0;background:none}.req .file{display:block;margin-top:12px;font:inherit;font-size:16px;font-weight:400;color:var(--ink)}.req .file::file-selector-button{min-height:44px;margin-right:16px;padding:6px 20px;border-radius:99px;border:2px solid var(--ink);background:none;color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
-.req .send{margin-top:32px;cursor:pointer;font:inherit;font-weight:600}.req .fine{margin-top:18px;font-size:15px;color:var(--muted);max-width:44em}.req .err{margin-top:14px;color:var(--otext);font-weight:600}
-.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.thanks{display:flex;gap:20px;align-items:flex-start}.thanks::before{content:"";flex:none;width:18px;height:18px;margin-top:10px;border-radius:50%;background:var(--orange)}.thanks p{margin-top:10px;color:var(--muted)}
-@media(max-width:760px){.req .grid{grid-template-columns:1fr}}
 </style>
-<section class="custom" id="custom"><div class="in"><div class="box"><div><h2>Custom prints</h2><p>Have an idea that isn't on the shelf, like another size, a name on it, or a part you need? Tell me about it with the form below. I'll email you back with the details and a price, then make you a private Etsy listing that only you can buy.</p><p>Prefer Etsy? Open my shop and tap <b>Request Custom Order</b>.</p></div><div class="acts" style="display:grid;gap:14px"><a class="btn" href="#request">Fill in the request form</a><a class="btn line" href="https://www.etsy.com/shop/Davlab3DShop">Request on Etsy</a></div></div>
-<div class="req" id="request"><form id="rform" action="https://formsubmit.co/sales@davlab3d.com" method="POST" enctype="multipart/form-data">
-<h3>Send a custom request</h3><p class="muted">The more you tell me, the better the quote. A photo or sketch helps a lot.</p>
-<input type="hidden" name="_subject" value="New custom print request from davlab3d.com">
-<input type="hidden" name="_template" value="table">
-<input type="hidden" name="_next" value="https://davlab3d.com/?sent=1#request">
-<input type="hidden" name="Colors" id="rcolors" value="No preference">
-<div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
-<div class="grid"><label class="field" for="rname">Your name<input id="rname" type="text" name="name" required autocomplete="name"></label>
-<label class="field" for="remail">Your email<input id="remail" type="email" name="email" required autocomplete="email"></label></div>
-<label class="field" for="ridea">What would you like me to print?<span class="hint">Size, what it's for, any names or words on it, and how many.</span><textarea id="ridea" name="Request" required></textarea></label>
-<fieldset><legend>Colors you like<span class="hint">Pick any that appeal, or none if you're not sure.</span></legend><div class="sw" id="rsw"></div></fieldset>
-<label class="field" for="rphoto">Photo or sketch (optional)<span class="hint">One picture, up to 10 MB.</span><input class="file" id="rphoto" type="file" name="attachment" accept="image/*"></label>
-<p class="err" id="rerr" role="alert" hidden></p>
-<button class="btn send" type="submit">Send request</button>
-<p class="fine">Your request goes to me by email through FormSubmit, a form service. After you press Send, it may ask you to confirm you're not a robot.</p>
-</form>
-<div class="thanks" id="rthanks" hidden tabindex="-1"><div><h3>Thanks, your request is on its way.</h3><p>I'll read it and email you back with the details and a price. Keep an eye on your inbox, and your spam folder just in case.</p></div></div></div>
-</div></section>
+<section class="custom" id="custom"><div class="in"><div class="box"><div><h2>Custom prints</h2><p>Have an idea that isn't on the shelf, like another size, a name on it, or a part you need? Send me a custom request on Etsy: open my shop and tap <b>Request Custom Order</b>. I'll reply with the details and a price, then make you a private listing that only you can buy.</p></div><a class="btn" href="https://www.etsy.com/shop/Davlab3DShop">Request a custom print</a></div></div></section>
 
 <style>
 .about .in{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(40px,7vw,100px);align-items:start}.about p{font-size:clamp(19px,2vw,23px);line-height:1.5}.about p+p{margin-top:20px}blockquote{padding-block:26px;border-top:2px solid var(--line)}blockquote:first-of-type{border:0;padding-top:0}blockquote p{font-size:22px!important}blockquote footer{margin-top:10px;font-size:17px;color:var(--muted)}
 @media(max-width:760px){.about .in{grid-template-columns:1fr}}
 </style>
-<section class="about" id="about"><div class="in"><div><h2>Hi, I'm Glenn</h2><div class="bead" style="max-width:360px"></div><p>DAVLAB is a small shop run by me, out of my home in Central Florida. Each order is made just for you, not pulled off a warehouse shelf.</p><p>Most items come in 14 colors you pick when you order. If you have something else in mind, email me at <a class="mail" href="mailto:sales@davlab3d.com">sales@davlab3d.com</a> or send me a <a class="mail" href="#request">custom request</a>. Thanks for supporting a small maker.</p></div>
+<section class="about" id="about"><div class="in"><div><h2>Hi, I'm Glenn</h2><div class="bead" style="max-width:360px"></div><p>DAVLAB is a small shop run by me, out of my home in Central Florida. Each order is made just for you, not pulled off a warehouse shelf.</p><p>Most items come in 14 colors you pick when you order. If you have something else in mind, email me at <a class="mail" href="mailto:sales@davlab3d.com">sales@davlab3d.com</a> or send a custom request on Etsy. Thanks for supporting a small maker.</p></div>
 <div><h3 style="margin-bottom:30px">What buyers say</h3><blockquote><p>"Cute little fidget clicker, fast shipping, I love it! Thank you!"</p><footer>Michelle, 5 of 5 stars on Etsy</footer></blockquote><blockquote><p>"Item is very cute and seller was excellent with communications"</p><footer>Kim, 5 of 5 stars on Etsy</footer></blockquote></div></div></section>
 
 <style>
@@ -172,7 +146,7 @@ fieldset{border:0;margin:26px 0 22px;padding:0}legend{font-weight:600;padding:0;
 <details><summary>Can I get a different color?</summary><p>Yes. The phone stand, laptop stand, keyboard stand, headphone stand, cable dock, desk caddy, name keychain and drawer label each come in 14 colors, picked when you order, all at the same price.</p></details>
 <details><summary>Can I put my own name or words on it?</summary><p>Yes. The name keychain takes a name up to 12 letters, and the drawer label takes your own text. You pick the font for each on Etsy.</p></details>
 <details><summary>Which keyboard stand size do I need?</summary><p>Measure your keyboard's length. Short fits 280 to 330 mm (60%, 65% and 75% boards), Medium fits 330 to 400 mm (tenkeyless), and Long fits 400 to 470 mm (full size).</p></details>
-<details><summary>Can you print something custom?</summary><p>Yes. Tell me what you have in mind with the <a class="mail" href="#request">custom request form</a>, or open my <a class="mail" href="https://www.etsy.com/shop/Davlab3DShop">Etsy shop</a> and tap Request Custom Order. Once we agree on the details and price, I send you a private listing to buy.</p></details>
+<details><summary>Can you print something custom?</summary><p>Yes. Open my <a class="mail" href="https://www.etsy.com/shop/Davlab3DShop">Etsy shop</a> and tap Request Custom Order to tell me what you have in mind. Once we agree on the details and price, I send you a private listing to buy.</p></details>
 <details><summary>Can I return it?</summary><p>Yes. Returns and exchanges are accepted within 30 days. Start with a message on Etsy.</p></details>
 <details><summary>How do I get in touch?</summary><p>Email me at <a class="mail" href="mailto:sales@davlab3d.com">sales@davlab3d.com</a> for questions, custom ideas or help with an order. Orders themselves are placed on Etsy, and you can message me there too.</p></details>
 <details><summary>How do I look after a 3D print?</summary><p>Keep it out of hot cars and direct sun, because PLA softens in high heat. Fine layer lines are normal. That's how it was made.</p></details>
@@ -238,18 +212,6 @@ const ETSY={
 const val=g=>(document.querySelector(`input[name="${g}"]:checked`)||{}).value;
 const links=()=>{for(const a of document.querySelectorAll('a.btn[href*="etsy.com/listing/"]')){const id=(a.href.match(/listing\/(\d+)/)||[])[1],m=ETSY[id];if(!m)continue;const q=m.map(([g,t],i)=>{const v=t[val(g)];return v?`variation${i}=${v}`:''}).filter(Boolean).join('&');a.href=a.href.split('?')[0]+(q?'?'+q:'')}};
 document.addEventListener('change',links);links();
-}
-</script>
-<script>
-{
-const $=id=>document.getElementById(id);
-const C=[['Black','#1d1d1f'],['White','#f2f2ee'],['Orange','#ff7a1a'],['Green','#2fa84f'],['Red','#d62828'],['Blue','#1f5fbf'],['Light blue','#6ec1ef'],['Yellow','#f6c90e'],['Pink','#f49ac1'],['Purple','#7b3fa0'],['Grey','#8a8d91'],['Silver','#c0c4c8'],['Gold','#c9a227'],['Brown','#7a4a2a']];
-$('rsw').innerHTML=C.map(([n,h],i)=>`<label title="${n}"><input type="checkbox" id="rc-${i}" value="${n}"><span style="--c:${h}"></span><b class="vh">${n}</b></label>`).join('');
-const sync=()=>{const v=[...$('rsw').querySelectorAll('input:checked')].map(i=>i.value);$('rcolors').value=v.length?v.join(', '):'No preference'};
-$('rsw').addEventListener('change',sync);
-$('rform').addEventListener('submit',e=>{const f=$('rphoto').files[0],er=$('rerr');er.hidden=true;sync();
-if(f&&f.size>10*1024*1024){e.preventDefault();er.textContent='That photo is over 10 MB. Please pick a smaller one.';er.hidden=false;$('rphoto').focus()}});
-if(new URLSearchParams(location.search).get('sent')==='1'){$('rform').hidden=true;$('rthanks').hidden=false;history.replaceState(null,'',location.pathname+'#request');requestAnimationFrame(()=>{$('request').scrollIntoView();$('rthanks').focus({preventScroll:true})})}
 }
 </script>
 </body></html>
